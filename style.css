@@ -1,0 +1,421 @@
+/* ==============================
+   🎨 COLORES BASE
+   ============================== */
+:root {
+  --color-primario: #A9441B;    /* Terracota */
+  --color-secundario: #C65A1E; /* Arcilla */
+  --color-acento: #E7B22A;     /* Dorado */
+  --color-fondo: #F3F2F1;      /* Fondo claro (Base del contenedor) */
+  --color-texto: #323130;      /* Texto oscuro */
+  --color-blanco: #ffffff;
+  --color-cupon-fondo: #f7e6c4;
+  --color-cupon-borde: #d4a761;
+}
+
+/* ==============================
+   📝 ESTILOS GENERALES
+   ============================== */
+body {
+  margin: 0;
+  font-family: "Rancho", cursive;
+  background-color: #E4DCC9; 
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ==============================
+   🔝 HEADER
+   ============================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-blanco);
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  max-height: 50px;
+}
+
+nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--color-primario);
+}
+
+/* ==============================
+   🖼️ BANNER/CARROUSEL SUPERIOR
+   ============================== */
+.banner {
+  width: 100%;
+  max-width: 1200px; 
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  margin: auto; 
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Botones */
+.controls {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.controls button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+
+/* ==============================
+   🖼️ HERO
+   ============================== */
+.hero {
+  height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #000;
+  padding: 2rem;
+  animation: fadeIn 2s ease-in;
+  box-shadow: #000;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  animation: slideDown 1.5s ease-out;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  animation: fadeIn 2.5s ease-in;
+}
+
+/* ==============================
+   🎬 ANIMACIONES
+   ============================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ==============================
+   🛍️ CATÁLOGO DE PRODUCTOS 
+   ============================== */
+.catalogo-section {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+#buscador {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 10px;
+    width: 60%;
+    border: 2px solid var(--color-primario); 
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.catalogo {
+    display: grid;
+    /* SOLUCIÓN DE CENTRADO: Forzamos 3 columnas para que dividan el ancho de forma pareja */
+    grid-template-columns: repeat(3, minmax(250px, 1fr)); 
+    max-width: 1200px;
+    margin: 0 auto; /* Centra el contenedor del grid */
+    gap: 30px;
+    padding: 20px;
+    
+    /* Centra los elementos (aunque con 3fr ya debería estar centrado) */
+    justify-content: center; 
+}
+
+.producto {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: block;
+}
+
+.producto:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.producto h3 { margin: 15px 0 5px; color: var(--color-primario); }
+.producto p { font-size: 14px; color: #555; padding: 0 15px;}
+
+.producto .btn {
+    display: block;
+    width: calc(100% - 30px);
+    margin: 15px auto;
+}
+
+/* ==============================
+   📖 HISTORIA
+   ============================== */
+.historia {
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  background-color: #B6AB97;
+}
+
+/* ==============================
+   📩 FORMULARIO (Sección inferior)
+   ============================== */
+.contacto {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.contacto form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: auto;
+}
+
+.contacto form input, .contacto form textarea {
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.contacto form button {
+  margin-top: 1rem;
+}
+
+/* ==============================
+   📩 FOOTER
+   ============================== */
+footer {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+/* ==============================
+   🎨 BOTONES (General)
+   ============================== */
+.btn {
+  padding: 0.8rem 1.5rem;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-secundario);
+}
+
+/* ==============================
+   💻 MODAL DE CONTACTO
+   ============================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+.modal-content form {
+  gap: 15px;
+  margin-top: 20px;
+  max-width: none;
+}
+
+.modal-content input, .modal-content textarea, .modal-content button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.modal-content button {
+  background-color: var(--color-primario);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  border: none;
+}
+
+.modal-content button:hover {
+  background-color: var(--color-secundario);
+}
+
+/* ==============================
+   💻 MODAL DEL CUPÓN
+   ============================== */
+.coupon-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.coupon-modal-content {
+  background-color: var(--color-cupon-fondo);
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+  width: 90%;
+  border: 3px dashed var(--color-cupon-borde);
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+}
+
+.coupon-modal-content h3 {
+  color: #333;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.coupon-modal-content p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.coupon-code {
+  display: inline-block;
+  background-color: var(--color-cupon-borde);
+  color: white;
+  font-weight: bold;
+  padding: 10px 20px;
+  margin: 20px 0;
+  border-radius: 5px;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+/* Botones de cerrar (ambos modales) */
+.close-btn, .close-btn-coupon {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.close-btn-coupon {
+  color: var(--color-cupon-borde);
+}
+
+/* ==============================
+   📱 RESPONSIVE
+   ============================== */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  nav a { margin-left: 1rem; font-size: 0.9rem; }
+  .banner { height: 300px; }
+  .catalogo { 
+    /* 2 columnas para tabletas */
+    grid-template-columns: repeat(2, minmax(180px, 1fr)); 
+    justify-content: center; 
+  }
+}
+
+@media (max-width: 480px) {
+  header { flex-direction: column; }
+  nav { margin-top: 1rem; }
+  .hero { height: 60vh; }
+  .hero h1 { font-size: 1.6rem; }
+  .banner { height: 250px; }
+  #buscador { width: 90%; }
+  .catalogo {
+    /* 1 columna para móviles */
+    grid-template-columns: repeat(1, 1fr); 
+  }
+}

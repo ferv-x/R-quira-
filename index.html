@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artesanías Ráquira</title>
+    <link rel="stylesheet" href="style.css">
+     <!-- 🔤 Fuente moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+     <!-- 🔝 HEADER -->
+
+    <header>
+        <img src="img/Logo Raquira- sinf.png" alt="Logo Artesanías Ráquira" class="logo">
+        <nav>
+            <a href="#productos">Productos</a>
+            <a href="#historia">Historia</a>
+            <a href="#contacto" class="contact-link">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <div class="slides" id="slides-banner">
+            <img src="img/baner_1_1200.png" alt="Banner 1">
+            <img src="img/banner_2_1200.png" alt="Banner 2">
+        </div>
+        <div class="controls">
+            <button onclick="prevSlide()">⟨</button>
+            <button onclick="nextSlide()">⟩</button>
+        </div>
+    </div>
+    <br>
+    <hr>
+    <!-- 🖼️ HERO -->
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Colombia en libertad</h1>
+            <img src="img/aerr-removebg-preview.png">
+            <p>Artesanías que cuentan la historia de la independencia.</p>
+            <button class="btn">Compra ahora</button>
+
+        </div>
+    </section>
+    <br>
+    <hr>
+    <section class="catalogo-section" id="productos">
+        <h2>Catálogo de Artesanías</h2>
+        <input type="text" id="buscador" placeholder="Buscar artesanía...">
+
+        <div class="catalogo" id="catalogo">
+            <div class="producto">
+                <img src="img/raqui.png" alt="Cesta tejida">
+                <h3>Cesta tejida</h3>
+                <p>Fibras naturales, hecha a mano.</p>
+                <a href="https://wa.me/573001112233" class="btn">Solicitar</a>
+            </div>
+            <div class="producto">
+                <img src="img/jaarra.png" alt="Jarra de barro">
+                <h3>Jarra de barro</h3>
+                <p>Tradición raquireña.</p>
+                <a href="https://wa.me/573001112233" class="btn">Solicitar</a>
+            </div>
+            <div class="producto">
+                <img src="img/collar (1).png" alt="Collar artesanal">
+                <h3>Collar artesanal</h3>
+                <p>Cuentas y tejidos indígenas.</p>
+                <a href="https://wa.me/573001112233" class="btn">Solicitar</a>
+            </div>
+        </div>
+    </section>
+
+      <!-- 📖 HISTORIA -->
+
+    <section class="historia" id="historia">
+        <h2>Nuestra Historia</h2>
+        <p>Desde 1810, el espíritu de independencia vive en cada pieza. Celebramos la libertad y la cultura colombiana en cada creación.</p>
+        <br>
+        <video width="370px" controls><source src="img/Adobe Express - VID-20250901-WA0011 (1) (1).mp4" ></video> <br><br>
+        <img src="img/porste.png" alt="post">
+    </section>
+
+     <!-- 📩 FORMULARIO DE CONTACTO -->
+
+    <section class="contacto" id="contacto">
+        <h2>Contáctanos</h2>
+        <form id="formulario-contacto-inferior">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="email" placeholder="Tu correo" required>
+            <textarea placeholder="Tu mensaje" required></textarea>
+            <button type="submit" class="btn">Enviar mensaje</button>
+        </form>
+    </section>
+
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>¡Regístrate para recibir nuestras novedades!</h3>
+            <form id="formulario-contacto-modal">
+                <input type="text" placeholder="Tu nombre" required>
+                <input type="email" placeholder="Tu correo" required>
+                <textarea placeholder="Tu mensaje" required></textarea>
+                <button type="submit" class="btn">Enviar mensaje</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="coupon-modal" class="coupon-modal-overlay">
+        <div class="coupon-modal-content">
+            <span class="close-btn-coupon">&times;</span>
+            <h3>¡Gracias por ser parte de nuestra familia!</h3>
+            <p>Con este bono gratis obtendrás un **25% OFF de descuento + envío gratis**.</p>
+            <p>Usa el siguiente código en tu próxima compra:</p>
+            <div class="coupon-code" id="coupon-code-display"></div>
+        </div>
+    </div>
+
+     <!-- 📩 FOOTER -->
+
+    <footer>
+        <p>© 2025 Artesanías Ráquira</p>
+        <p>Email: contacto@artesaniasraquira.com | Tel: +57 300 123 4567</p>
+    </footer>
+
+    <script>
+        // ------------------------------
+        // 📜 SCRIPT DEL BANNER SUPERIOR
+        // ------------------------------
+        let bannerIndex = 0;
+        const bannerSlides = document.getElementById("slides-banner");
+        const bannerTotal = bannerSlides.children.length;
+
+        function showBannerSlide() {
+            bannerSlides.style.transform = `translateX(-${bannerIndex * 100}%)`;
+        }
+
+        function nextSlide() {
+            bannerIndex = (bannerIndex + 1) % bannerTotal;
+            showBannerSlide();
+        }
+
+        function prevSlide() {
+            bannerIndex = (bannerIndex - 1 + bannerTotal) % bannerTotal;
+            showBannerSlide();
+        }
+
+        // Cambio automático cada 4 segundos
+        setInterval(nextSlide, 4000);
+
+        // ------------------------------
+        // 📜 SCRIPT DEL BUSCADOR
+        // ------------------------------
+        const buscador = document.getElementById('buscador');
+        const productos = document.querySelectorAll('.producto');
+
+        buscador.addEventListener('keyup', function() {
+            let texto = buscador.value.toLowerCase();
+            productos.forEach(prod => {
+                let nombre = prod.querySelector('h3').textContent.toLowerCase();
+                prod.style.display = nombre.includes(texto) ? 'block' : 'none'; 
+            });
+        });
+
+        // ------------------------------
+        // 📜 SCRIPT PARA LOS MODALES DE CONTACTO Y CUPÓN
+        // ------------------------------
+        const contactModal = document.getElementById('contact-modal');
+        const couponModal = document.getElementById('coupon-modal');
+        const closeContactBtn = document.querySelector('.close-btn');
+        const closeCouponBtn = document.querySelector('.close-btn-coupon');
+        const formularioModal = document.getElementById('formulario-contacto-modal');
+        const formularioInferior = document.getElementById('formulario-contacto-inferior');
+        const contactLink = document.querySelector('.contact-link');
+        const couponCodeDisplay = document.getElementById('coupon-code-display');
+
+        function generateCouponCode(length) {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return result;
+        }
+
+        function showCouponModal() {
+            const newCouponCode = generateCouponCode(8);
+            couponCodeDisplay.textContent = newCouponCode;
+            couponModal.style.display = 'flex';
+        }
+
+        // 1. Mostrar el modal al hacer clic en el enlace del menú
+        contactLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            contactModal.style.display = 'flex';
+        });
+
+        // 2. Mostrar el modal automáticamente después de 5 segundos
+        setTimeout(() => {
+            contactModal.style.display = 'flex';
+        }, 5000);
+
+        // 3. Ocultar el modal de contacto al hacer clic en la X
+        closeContactBtn.addEventListener('click', () => {
+            contactModal.style.display = 'none';
+        });
+        
+        // 4. Ocultar el modal del cupón al hacer clic en la X
+        closeCouponBtn.addEventListener('click', () => {
+            couponModal.style.display = 'none';
+        });
+
+        // 5. Manejar envío del formulario MODAL
+        formularioModal.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactModal.style.display = 'none';
+            showCouponModal();
+        });
+
+        // 6. Manejar envío del formulario INFERIOR
+        formularioInferior.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showCouponModal();
+        });
+    </script>
+
+</body>
+</html>
